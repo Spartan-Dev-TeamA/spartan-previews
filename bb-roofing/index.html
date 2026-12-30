@@ -56,7 +56,7 @@
 
   /* ============ Header ============ */
   .site-header{position:sticky;top:44px;z-index:90;background:rgba(250,250,249,0.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .header-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+  .header-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 20px}
   .brand{display:flex;align-items:center;gap:12px;font-size:1.35rem;font-weight:800;color:var(--slate)}
   .brand-mark{width:36px;height:36px;border-radius:8px;background:var(--amber);display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.4rem;line-height:1}
   .nav-list{display:flex;gap:26px;list-style:none;align-items:center}
@@ -141,20 +141,14 @@
   .form-msg{margin-top:18px;padding:14px 16px;border-radius:8px;background:#453a32;color:#fde68a;font-size:0.95rem;display:none;text-align:center}
   .form-msg.show{display:block}
 
-  /* ============ AI Receptionist / Offer ============ */
+  /* ============ AI Receptionist ============ */
   .ai-offer{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .ai-inner{display:grid;grid-template-columns:1.15fr 1fr;gap:46px;align-items:start}
+  .ai-inner{display:grid;grid-template-columns:1fr;gap:46px;align-items:start;max-width:780px;margin:0 auto}
   .ai-content h2{font-size:1.7rem;color:var(--slate);margin-bottom:12px}
   .ai-tag{display:inline-block;background:var(--amber);color:#fff;padding:6px 14px;border-radius:999px;font-size:0.85rem;font-weight:800;margin-bottom:14px}
   .ai-content p{color:var(--ink);margin-bottom:14px;font-size:1rem}
   .ai-content ul{list-style:disc inside;padding-left:0;color:var(--ink);font-size:1rem;margin-bottom:20px}
   .ai-content ul li{margin-bottom:8px}
-  .ai-plan{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
-  .ai-plan h3{font-size:1.25rem;color:var(--slate);margin-bottom:14px}
-  .plan-option{border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:14px;background:#fff}
-  .plan-option h4{font-size:1.05rem;color:var(--slate);margin-bottom:6px}
-  .plan-option p{font-size:0.92rem;color:var(--muted);margin-bottom:10px}
-  .plan-cta{display:block;width:100%;text-align:center}
   .ai-link{color:var(--amber-light);font-weight:800;font-size:0.92rem;display:inline-flex;align-items:center;gap:6px;margin-top:6px}
   .ai-link:hover{text-decoration:underline}
 
@@ -187,15 +181,36 @@
     .hero h1{font-size:1.65rem}
     .about-panel,.contact-panel{padding:24px}
     .footer-grid{grid-template-columns:1fr}
-    .ai-plan{padding:20px}
+  }
+
+  /* ============ Mobile Header Fixes ============ */
+  @media (max-width: 768px) {
+    .header-inner{padding:12px 20px;gap:12px}
+    .header-inner .brand{flex:1 1 0;min-width:0;font-size:1.1rem;line-height:1.2;gap:10px}
+    .header-inner .brand span{min-width:0;overflow-wrap:break-word}
+    .header-inner .brand-mark{flex:0 0 auto}
+    .header-cta{flex:0 0 auto;margin-left:auto}
+    .menu-btn{flex:0 0 auto;padding:6px 10px;line-height:1;cursor:pointer}
   }
   @media (max-width: 640px) {
-      header a[href^="tel:"], .nav-phone, .phone-btn, .header-phone {
-        white-space: nowrap !important;
-        font-size: 0.8rem !important;
-        padding: 0.45rem 0.65rem !important;
-      }
+    header a[href^="tel:"], .nav-phone, .phone-btn, .header-phone {
+      white-space: nowrap !important;
+      font-size: 0.8rem !important;
+      padding: 0.45rem 0.65rem !important;
     }
+  }
+  @media (max-width: 480px) {
+    .header-inner{padding:10px 16px;gap:10px}
+    .header-inner .brand{font-size:1rem;gap:8px}
+    .header-inner .brand-mark{width:32px;height:32px;font-size:1.2rem}
+  }
+  @media (max-width: 360px) {
+    .header-inner{padding:10px 12px;gap:8px}
+    .header-inner .brand{font-size:0.88rem;gap:6px}
+    .header-inner .brand-mark{width:28px;height:28px;font-size:1.05rem}
+    header a[href^="tel:"]{font-size:0.72rem !important;padding:0.4rem 0.5rem !important}
+    .menu-btn{padding:6px 8px}
+  }
   </style>
 </head>
 <body>
@@ -272,7 +287,7 @@
       <article class="service-card">
         <div class="card-icon">&#9881;</div>
         <h3>Sheet Metal Fabrication &amp; Supplies</h3>
-        <p>Custom sheet metal fabrication, <b>5" &amp; 6" gutters and accessories</b>, rubber membrane (.045 &amp; .060), 16 oz &amp; 20 oz copper sheets, adhesives, primers, sealants, edge flashing &amp; seam tape, pipe flashing, and aluminum termination bars.</p>
+        <p>Sheet metal fabrication, <b>5" &amp; 6" gutters and accessories</b>, rubber membrane (.045 &amp; .060), 16 oz &amp; 20 oz copper sheets, adhesives, primers, sealants, edge flashing &amp; seam tape, pipe flashing, and aluminum termination bars.</p>
       </article>
     </div>
   </section>
@@ -358,12 +373,12 @@
     </div>
   </section>
 
-  <!-- AI Receptionist / Offer -->
+  <!-- AI Receptionist -->
   <section class="ai-offer">
     <div class="container">
       <div class="ai-inner">
         <div class="ai-content">
-          <span class="ai-tag">Preview Upgrade Included in the $297/mo Plan</span>
+          <span class="ai-tag">Powered by Spartan AI</span>
           <h2>24/7 AI Receptionist by Spartan AI</h2>
           <p>Never miss a job while you&rsquo;re on a call or on a roof. The Spartan AI 24/7 AI Receptionist answers calls around the clock, qualifies callers, books estimates, and sends missed-call text-back automatically &mdash; so every lead gets a response, day or night.</p>
           <ul>
@@ -371,20 +386,6 @@
             <li>Qualifies callers and books estimates directly to your calendar</li>
             <li>Automatic missed-call text-back so no lead slips through</li>
           </ul>
-          <p><b>Two simple ways to go live when you approve this preview:</b></p>
-        </div>
-        <div class="ai-plan">
-          <h3>Choose Your Path Live</h3>
-          <div class="plan-option">
-            <h4>$1,000 one-time &mdash; own the website outright</h4>
-            <p>One flat fee to own your preview website completely. Hosting and ongoing support arranged separately.</p>
-            <a href="#estimate" class="btn plan-cta" style="width:auto;padding:12px 24px">Get Started</a>
-          </div>
-          <div class="plan-option">
-            <h4>$0 upfront + $297/mo</h4>
-            <p>Includes hosting, local SEO, and the 24/7 AI Receptionist by Spartan AI.</p>
-            <a href="#estimate" class="btn plan-cta" style="width:auto;padding:12px 24px">Get Started</a>
-          </div>
           <a href="https://spartan-ai.io" target="_blank" rel="noopener noreferrer" class="ai-link">Learn more about Spartan AI &rarr;</a>
         </div>
       </div>
