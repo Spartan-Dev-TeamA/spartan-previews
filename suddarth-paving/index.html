@@ -181,7 +181,14 @@
     .footer-grid{grid-template-columns:1fr}
     .ai-plan{padding:20px}
   }
-</style>
+  @media (max-width: 640px) {
+      header a[href^="tel:"], .nav-phone, .phone-btn, .header-phone {
+        white-space: nowrap !important;
+        font-size: 0.8rem !important;
+        padding: 0.45rem 0.65rem !important;
+      }
+    }
+  </style>
 </head>
 <body>
 
