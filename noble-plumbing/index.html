@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Noble Plumbing Inc. · Royal Spa of Chillicothe | Demo Preview</title>
+<style>
+  /* ============ Noble Plumbing — Design System ============ */
+  :root{
+    --navy:#0F2942;
+    --teal:#0D9488;
+    --teal-dark:#0B7A6E;
+    --white:#FFFFFF;
+    --slate:#F8FAFC;
+    --ink:#1E293B;
+    --muted:#64748B;
+    --line:#E2E8F0;
+    --shadow:0 10px 30px -10px rgba(15,41,66,0.12);
+    --radius:12px;
+    --max:1200px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block;border:0}
+  .container{width:100%;max-width:var(--max);margin:0 auto;padding:0 20px}
+  .section{padding:70px 0}
+  .section-title{
+    font-size:2rem;font-weight:700;color:var(--navy);text-align:center;
+    margin-bottom:14px;letter-spacing:-0.4px;
+  }
+  .section-sub{
+    text-align:center;color:var(--muted);max-width:720px;margin:0 auto 42px;font-size:1.05rem;
+  }
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--teal);color:var(--white);border:none;border-radius:8px;
+    padding:14px 26px;font-size:1rem;font-weight:600;cursor:pointer;
+    text-decoration:none;transition:background .2s ease;
+  }
+  .btn:hover{background:var(--teal-dark)}
+  .btn.secondary{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+  .btn.secondary:hover{background:var(--navy);color:var(--white)}
+  .btn.outline-white{background:transparent;color:var(--white);border:2px solid rgba(255,255,255,0.8)}
+  .btn.outline-white:hover{background:rgba(255,255,255,0.15)}
+  .tel{font-weight:700;color:var(--navy);text-decoration:none}
+
+  /* ============ Demo Preview Banner ============ */
+  .preview-banner{
+    background:#713F12;color:#fff;text-align:center;font-size:0.88rem;
+    font-weight:600;padding:9px 16px;letter-spacing:0.2px;
+    position:sticky;top:0;z-index:100;
+  }
+  .preview-banner a{color:#fcd34d;text-decoration:underline}
+
+  /* ============ Header ============ */
+  .site-header{position:sticky;top:44px;z-index:90;background:rgba(255,255,255,0.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .header-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+  .brand{display:flex;align-items:center;gap:12px;font-size:1.35rem;font-weight:800;color:var(--navy)}
+  .brand-mark{width:36px;height:36px;border-radius:8px;background:var(--teal);display:grid;place-items:center;color:white;font-weight:800;font-size:1.4rem;line-height:1}
+  .nav-list{display:flex;gap:26px;list-style:none;align-items:center}
+  .nav-list a{color:var(--ink);font-weight:500;font-size:0.95rem;transition:color .2s}
+  .nav-list a:hover{color:var(--teal)}
+  .header-cta a{background:var(--navy);color:white;padding:10px 20px;border-radius:8px;font-weight:600;font-size:0.95rem}
+  .header-cta a:hover{background:var(--teal-dark)}
+  .menu-btn{display:none;background:none;border:none;color:var(--navy);font-size:1.5rem}
+
+  /* ============ Hero ============ */
+  .hero{padding:90px 0 62px;background:linear-gradient(180deg,#0F2942 0%,#133758 100%);color:white;text-align:center;position:relative;overflow:hidden}
+  .hero::after{
+    content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath fill='%230D9488' fill-opacity='0.06' d='M0 0 L50 50 L100 0 Z'/%3E%3C/svg%3E") repeat;opacity:1;pointer-events:none
+  }
+  .hero .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);color:#9fd4cf;padding:6px 14px;border-radius:999px;font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px}
+  .hero h1{font-size:2.4rem;font-weight:800;line-height:1.15;max-width:860px;margin:0 auto 18px;letter-spacing:-1px}
+  .hero p{font-size:1.15rem;color:#cfe8e6;max-width:640px;margin:0 auto 28px}
+  .hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  /* ============ Badges / Trust ============ */
+  .trust-bar{background:var(--white);border-bottom:1px solid var(--line);padding:14px 0}
+  .trust-items{display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:center}
+  .trust-item{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:0.92rem}
+  .trust-item b{color:var(--navy);font-weight:700}
+
+  /* ============ Services ============ */
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+  .service-card{
+    border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;background:white;
+    transition:transform .2s,box-shadow .2s,border-color .2s;
+  }
+  .service-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--teal)}
+  .card-icon{width:44px;height:44px;border-radius:10px;background:#E0F2F1;color:var(--teal);display:grid;place-items:center;margin-bottom:16px;font-size:1.3rem}
+  .service-card h3{font-size:1.18rem;color:var(--navy);margin-bottom:10px}
+  .service-card p{color:var(--muted);font-size:0.95rem;line-height:1.65}
+  .service-card p b{color:var(--ink)}
+
+  /* ============ About / Contact ============ */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:start}
+  .about-panel{background:var(--slate);border-radius:var(--radius);padding:34px}
+  .about-panel h2{font-size:1.5rem;color:var(--navy);margin-bottom:16px}
+  .about-panel p,.about-panel ul{color:var(--ink);font-size:0.98rem;margin-bottom:14px}
+  .about-panel ul{list-style:disc inside;padding-left:0}
+  .contact-panel{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:34px}
+  .contact-panel h2{font-size:1.5rem;color:var(--navy);margin-bottom:16px}
+  .contact-row{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px}
+  .contact-icon{width:34px;height:34px;border-radius:8px;background:#E0F2F1;color:var(--teal);display:grid;place-items:center;flex-shrink:0;font-size:1.1rem;margin-top:2px}
+  .contact-text{font-size:0.98rem;color:var(--ink)}
+  .contact-text a{color:var(--teal);font-weight:600}
+  .contact-text b{color:var(--navy)}
+  .hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin-top:18px}
+  .hours-item{font-size:0.92rem;color:var(--muted)}
+  .hours-item b{color:var(--ink)}
+
+  /* ============ Estimate Form ============ */
+  .estimate{background:var(--navy);color:white;padding:0}
+  .estimate .container{max-width:900px}
+  .estimate-inner{background:var(--navy);border:1px solid rgba(255,255,255,0.18);border-radius:var(--radius);padding:44px 34px;color:white}
+  .estimate-inner .section-title,.estimate-inner .section-sub{color:white;text-align:left}
+  .estimate-inner .section-sub{max-width:none}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+  .form-group{display:flex;flex-direction:column;gap:7px}
+  .form-group.full{grid-column:1/-1}
+  .form-group label{font-size:0.88rem;font-weight:700;color:#cfe8e6;text-transform:uppercase;letter-spacing:0.5px}
+  .form-group input,.form-group select,.form-group textarea{
+    width:100;padding:12px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.08);color:white;font-size:1rem;font-family:inherit
+  }
+  .form-group input::placeholder{color:#94a3b8}
+  .form-group textarea{min-height:110px;resize:vertical}
+  .form-note{font-size:0.82rem;color:#94a3b8;margin-top:6px}
+  .form-msg{margin-top:18px;padding:14px 16px;border-radius:8px;background:#0B7A6E;color:#ccf7f4;font-size:0.95rem;display:none;text-align:center}
+  .form-msg.show{display:block}
+
+  /* ============ AI Receptionist / Offer ============ */
+  .ai-offer{background:var(--slate);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .ai-inner{display:grid;grid-template-columns:1.15fr 1fr;gap:46px;align-items:start}
+  .ai-content h2{font-size:1.7rem;color:var(--navy);margin-bottom:12px}
+  .ai-tag{display:inline-block;background:var(--teal);color:white;padding:6px 14px;border-radius:999px;font-size:0.85rem;font-weight:700;margin-bottom:14px}
+  .ai-content p{color:var(--ink);margin-bottom:14px;font-size:1rem}
+  .ai-content ul{list-style:disc inside;padding-left:0;color:var(--ink);font-size:1rem;margin-bottom:20px}
+  .ai-content ul li{margin-bottom:8px}
+  .ai-plan{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .ai-plan h3{font-size:1.25rem;color:var(--navy);margin-bottom:14px}
+  .plan-option{border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:14px;background:#fff}
+  .plan-option h4{font-size:1.05rem;color:var(--navy);margin-bottom:6px}
+  .plan-option p{font-size:0.92rem;color:var(--muted);margin-bottom:10px}
+  .plan-cta{display:block;width:100%;text-align:center}
+  .ai-link{color:var(--teal);font-weight:700;font-size:0.92rem;display:inline-flex;align-items:center;gap:6px;margin-top:6px}
+  .ai-link:hover{text-decoration:underline}
+
+  /* ============ Footer ============ */
+  footer{background:var(--navy);color:#cfe8e6;padding:62px 0 30px}
+  .footer-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:34px}
+  .footer-col h4{color:white;font-size:1.05rem;margin-bottom:16px}
+  .footer-col p,.footer-col a,.footer-col li{color:#9fd4cf;font-size:0.92rem;line-height:1.7}
+  .footer-col ul{list-style:none}
+  .footer-col li{margin-bottom:8px}
+  .footer-col a:hover{color:white}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,0.12);margin-top:34px;padding-top:22px;color:#9fd4cf;font-size:0.85rem;text-align:center}
+  .footer-demo{background:rgba(113,63,18,0.25);border:1px solid rgba(255,201,77,0.35);color:#fcd34d;font-size:0.82rem;padding:10px 14px;border-radius:8px;text-align:center;margin-top:22px}
+
+  /* ============ Mobile ============ */
+  @media (max-width:768px){
+    .section{padding:50px 0}
+    .hero{padding:70px 0 48px}
+    .hero h1{font-size:1.9rem}
+    .nav-list{display:none;position:absolute;left:0;right:0;top:100%;background:var(--white);flex-direction:column;padding:20px;box-shadow:var(--shadow);border-bottom:1px solid var(--line)}
+    .nav-list.open{display:flex}
+    .nav-list a{padding:10px 0;display:block}
+    .menu-btn{display:block}
+    .two-col,.ai-inner{grid-template-columns:1fr}
+    .form-grid{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1fr 1fr;gap:26px}
+    .hours-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:480px){
+    .hero h1{font-size:1.65rem}
+    .about-panel,.contact-panel{padding:24px}
+    .footer-grid{grid-template-columns:1fr}
+    .ai-plan{padding:20px}
+  }
+</style>
+</head>
+<body>
+
+  <!-- Demo Preview Banner -->
+  <div class="preview-banner">
+    Unpublished Demo Preview &middot; Built exclusively for <b>Noble Plumbing Inc. &bull; Royal Spa of Chillicothe</b> by Spartan AI
+    (<a href="https://spartan-ai.io" target="_blank" rel="noopener noreferrer">spartan-ai.io</a>) &mdash; not live to the public.
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" aria-label="Noble Plumbing home">
+        <div class="brand-mark">NP</div>
+        <span>Noble Plumbing Inc.</span>
+      </a>
+      <nav class="nav-list" id="mainNav">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#estimate" class="btn" style="padding:10px 18px;font-size:0.9rem">Free Estimate</a>
+      </nav>
+      <div class="header-cta"><a href="tel:+17407725170">(740) 772-5170</a></div>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">Chillicothe &amp; Ross County, Ohio</div>
+      <h1>Full-Service Plumbing &amp; Authorized Royal Spa Dealer<br>Serving Chillicothe &amp; Ross County for Over 30 Years</h1>
+      <p>Licensed, Bonded &amp; Insured &middot; OH Lic. #48258 &middot; Backflow Certification #A13783</p>
+      <div class="hero-actions">
+        <a href="#estimate" class="btn">Request a Free Estimate</a>
+        <a href="tel:+17407725170" class="btn outline-white">Call (740) 772-5170</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Bar -->
+  <div class="trust-bar">
+    <div class="container">
+      <div class="trust-items">
+        <div class="trust-item"><b>Licensed, Bonded &amp; Insured</b> &bull; OH Lic. #48258</div>
+        <div class="trust-item"><b>Backflow Certification #A13783</b></div>
+        <div class="trust-item"><b>Authorized Royal Spa Dealer since 2000</b></div>
+        <div class="trust-item"><b>24/7 after-hours plumbing calls</b> at the regular number</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section class="section" id="services">
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-sub">Residential, commercial &amp; industrial plumbing, Royal Spa sales &amp; service, and gas line work across Chillicothe and Ross County.</p>
+    <div class="services-grid">
+      <article class="service-card">
+        <div class="card-icon">&#128171;</div>
+        <h3>Residential, Commercial &amp; Industrial Plumbing</h3>
+        <p>New installation &amp; repair/replacement, <b>water heaters</b>, <b>sewer &amp; drain cleaning</b> (camera inspection available), <b>sump pumps</b>, <b>faucets &amp; commodes</b>, <b>garbage disposals</b>, water well system repair, steam &amp; water boiler systems, water conditioning systems, visual plumbing inspections, outside water &amp; sewer line replacement.</p>
+      </article>
+      <article class="service-card">
+        <div class="card-icon">&#127923;</div>
+        <h3>Authorized Royal Spa Dealer (since 2000)</h3>
+        <p>Royal Spa hybrid line (made in Indianapolis, IN; universal parts; R13 bagged insulation for easier service), <b>floor models &amp; special orders</b>, <b>spa covers</b>, <b>swim spas</b>, Royal Spa service &amp; cleaning, <b>pool opening &amp; closing</b>, <b>spa winterization</b>, showroom chemicals &amp; accessories.</p>
+      </article>
+      <article class="service-card">
+        <div class="card-icon">&#128678;</div>
+        <h3>Gas Lines &amp; Home Services</h3>
+        <p>Gas line repair, installation &amp; certification, <b>gas log installation</b>, <b>home winterization</b>, <b>dishwasher &amp; washing machine installation</b>.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- About / Contact -->
+  <section class="section" id="about">
+    <div class="two-col">
+      <div class="about-panel">
+        <h2>About Noble Plumbing Inc.</h2>
+        <p>Noble Plumbing Inc. &bull; Royal Spa of Chillicothe has served Chillicothe and Ross County for over 30 years as a full-service plumbing contractor and authorized Royal Spa dealer.</p>
+        <ul>
+          <li><b>Address:</b> 485 Eastern Ave., Chillicothe, OH 45601</li>
+          <li><b>Phone:</b> <a class="tel" href="tel:+17407725170">(740) 772-5170</a></li>
+          <li><b>Fax:</b> (740) 773-7469</li>
+          <li><b>Email:</b> <a href="mailto:nprs93@hotmail.com">nprs93@hotmail.com</a></li>
+        </ul>
+        <p><b>Hours:</b> Mon&ndash;Fri: 8:00 AM &ndash; 5:00 PM &middot; First Saturday of each month: 10:00 AM &ndash; 2:00 PM &middot; Additional Royal Spa showroom hours by appointment &middot; After-hours plumbing calls accepted at the regular number.</p>
+        <p><b>Payment accepted:</b> Visa, Mastercard, American Express, Discover, Checks, Cash.</p>
+      </div>
+      <div class="contact-panel" id="contact">
+        <h2>Get in Touch</h2>
+        <div class="contact-row">
+          <div class="contact-icon">&#9993;</div>
+          <div class="contact-text"><a href="mailto:nprs93@hotmail.com">nprs93@hotmail.com</a></div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">&#9742;</div>
+          <div class="contact-text"><b>Phone:</b> <a class="tel" href="tel:+17407725170">(740) 772-5170</a> &bull; <b>Fax:</b> (740) 773-7469</div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">&#127968;</div>
+          <div class="contact-text"><b>485 Eastern Ave.,</b> Chillicothe, OH 45601</div>
+        </div>
+        <div class="hours-grid">
+          <div class="hours-item"><b>Mon&ndash;Fri:</b> 8:00 AM &ndash; 5:00 PM</div>
+          <div class="hours-item"><b>First Saturday:</b> 10:00 AM &ndash; 2:00 PM</div>
+          <div class="hours-item"><b>Showroom:</b> by appointment</div>
+          <div class="hours-item"><b>After-hours:</b> regular number</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Estimate Form -->
+  <section class="estimate" id="estimate">
+    <div class="container">
+      <div class="estimate-inner">
+        <h2 class="section-title">Request a Free Estimate</h2>
+        <p class="section-sub">Tell us about your project and we&rsquo;ll get back to you promptly.</p>
+        <form id="estimateForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="formName">Name</label>
+              <input type="text" id="formName" name="name" placeholder="Your full name" required>
+            </div>
+            <div class="form-group">
+              <label for="formPhone">Phone</label>
+              <input type="tel" id="formPhone" name="phone" placeholder="(740) 555-0123" required>
+            </div>
+            <div class="form-group">
+              <label for="formService">Service Needed</label>
+              <select id="formService" name="service" required>
+                <option value="">Select a service</option>
+                <option>Residential, Commercial &amp; Industrial Plumbing</option>
+                <option>Royal Spa Dealer &amp; Service</option>
+                <option>Gas Lines &amp; Home Services</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="formDetails">Brief Details</label>
+              <textarea id="formDetails" name="details" placeholder="What do you need help with?"></textarea>
+              <span class="form-note">Demo preview form &mdash; when your site goes live, requests route directly to your phone and email (and our 24/7 AI Receptionist can follow up automatically).</span>
+            </div>
+          </div>
+          <button type="submit" class="btn" style="width:100;margin-top:10px">Send Estimate Request</button>
+          <div class="form-msg" id="formMsg">Demo preview form &mdash; when your site goes live, requests route directly to your phone and email (and our 24/7 AI Receptionist can follow up automatically).</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Receptionist / Offer -->
+  <section class="ai-offer">
+    <div class="container">
+      <div class="ai-inner">
+        <div class="ai-content">
+          <span class="ai-tag">Preview Upgrade Included in the $297/mo Plan</span>
+          <h2>24/7 AI Receptionist by Spartan AI</h2>
+          <p>Never miss a job while you&rsquo;re on a call or in the field. The Spartan AI 24/7 AI Receptionist answers calls around the clock, qualifies callers, books estimates, and sends missed-call text-back automatically &mdash; so every lead gets a response, day or night.</p>
+          <ul>
+            <li>Answers calls 24/7, including after-hours plumbing emergencies</li>
+            <li>Qualifies callers and books estimates directly to your calendar</li>
+            <li>Automatic missed-call text-back so no lead slips through</li>
+          </ul>
+          <p><b>Two simple ways to go live when you approve this preview:</b></p>
+        </div>
+        <div class="ai-plan">
+          <h3>Choose Your Path Live</h3>
+          <div class="plan-option">
+            <h4>$1,000 one-time &mdash; own the website outright</h4>
+            <p>One flat fee to own your preview website completely. Hosting and ongoing support arranged separately.</p>
+            <a href="#estimate" class="btn plan-cta" style="width:auto;padding:12px 24px">Get Started</a>
+          </div>
+          <div class="plan-option">
+            <h4>$0 upfront + $297/mo</h4>
+            <p>Includes hosting, local SEO, and the 24/7 AI Receptionist by Spartan AI.</p>
+            <a href="#estimate" class="btn plan-cta" style="width:auto;padding:12px 24px">Get Started</a>
+          </div>
+          <a href="https://spartan-ai.io" target="_blank" rel="noopener noreferrer" class="ai-link">Learn more about Spartan AI &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand" style="font-size:1.2rem"><div class="brand-mark">NP</div> Noble Plumbing Inc.</div>
+          <p style="margin-top:10px">Full-Service Plumbing &amp; Authorized Royal Spa Dealer serving Chillicothe &amp; Ross County, Ohio.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a class="tel" href="tel:+17407725170">(740) 772-5170</a></li>
+            <li>Fax: (740) 773-7469</li>
+            <li><a href="mailto:nprs93@hotmail.com">nprs93@hotmail.com</a></li>
+            <li>485 Eastern Ave., Chillicothe, OH 45601</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Hours</h4>
+          <ul>
+            <li>Mon&ndash;Fri: 8:00 AM &ndash; 5:00 PM</li>
+            <li>First Saturday: 10:00 AM &ndash; 2:00 PM</li>
+            <li>Royal Spa showroom: by appointment</li>
+            <li>After-hours: regular number</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Credentials</h4>
+          <ul>
+            <li>Licensed, Bonded &amp; Insured</li>
+            <li>OH Lic. #48258</li>
+            <li>Backflow Certification #A13783</li>
+            <li>Visa, Mastercard, Amex, Discover, Checks, Cash</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Noble Plumbing Inc. &bull; Royal Spa of Chillicothe. All rights reserved.
+      </div>
+      <div class="footer-demo">
+        Unpublished Demo Preview &middot; Built exclusively for Noble Plumbing Inc. &bull; Royal Spa of Chillicothe by Spartan AI (spartan-ai.io) &mdash; not live to the public.
+      </div>
+    </div>
+  </footer>
+
+<script>
+  // Mobile menu toggle
+  var menuBtn = document.getElementById('menuBtn');
+  var nav = document.getElementById('mainNav');
+  menuBtn.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+
+  // Estimate form: prevent reload, show confirmation
+  var form = document.getElementById('estimateForm');
+  var msg = document.getElementById('formMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var btn = form.querySelector('button[type="submit"]');
+    var orig = btn.textContent;
+    btn.textContent = 'Sending&hellip;';
+    btn.disabled = true;
+    setTimeout(function(){
+      btn.textContent = orig;
+      btn.disabled = false;
+      form.reset();
+      msg.classList.add('show');
+      msg.scrollIntoView({behavior:'smooth',block:'center'});
+      setTimeout(function(){ msg.classList.remove('show'); }, 7000);
+    }, 900);
+  });
+</script>
+</body>
+</html>
